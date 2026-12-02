@@ -29,7 +29,7 @@ use std::{
 
 use globset::{Glob, GlobSetBuilder};
 
-use actix_utils::future::{ok, Either, Ready};
+use actix_utils::future::Either;
 use actix_web::{
     body::{EitherBody, MessageBody},
     dev::{Service, ServiceRequest, ServiceResponse, Transform},
@@ -37,6 +37,7 @@ use actix_web::{
     Error, HttpResponse,
 };
 use futures::{ready, Future};
+use std::future::{ready, Ready};
 
 use crate::session::validate_session::validate_session;
 pub struct Authentication {
@@ -55,10 +56,10 @@ where
     type Future = Ready<Result<Self::Transform, Self::InitError>>;
 
     fn new_transform(&self, service: S) -> Self::Future {
-        ok(AuthenticationMiddleware {
+        ready(Ok(AuthenticationMiddleware {
             service,
             routes: self.routes.clone(),
-        })
+        }))
     }
 }
 pub struct AuthenticationMiddleware<S> {
@@ -94,10 +95,10 @@ where
                 })
             } else {
                 let res = HttpResponse::with_body(StatusCode::UNAUTHORIZED, "Login or get away");
-                Either::right(ok(req
+                Either::right(ready(Ok(req
                     .into_response(res)
                     .map_into_boxed_body()
-                    .map_into_right_body()))
+                    .map_into_right_body())))
             }
         } else {
             Either::left(AuthenticationFuture {

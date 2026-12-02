@@ -1,10 +1,8 @@
 use actix_session::{storage::CookieSessionStore, SessionMiddleware};
 use actix_web::cookie::{Key, SameSite};
+use dotenvy::dotenv;
 use serde::{Deserialize, Serialize};
 use std::env;
-extern crate dotenv;
-
-use dotenv::dotenv;
 
 #[derive(Deserialize, PartialEq, Eq, Debug)]
 pub struct Credentials {
