@@ -6,23 +6,23 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-actix-web = "4"
-actix-rt = "2"
-actix-files = "0.6.6"
-actix-cors = "0.7.0"
-actix-utils = "3.0.1"
-actix-ws = "0.3.0"
-futures-util = "0.3.31"
-actix-web-flash-messages = { version = "0.4", features = ["cookies"] }
-actix-session = { version = "0.10.0", features = ["cookie-session"] }
+actix-web = { version = "4.20", default-features = false, features = ["compress-brotli", "compress-gzip", "compress-zstd", "cookies", "macros", "unicode"] }
+actix-rt = "2.16"
+actix-files = "0.7.5"
+actix-cors = "0.7.2"
+actix-utils = "3.0.2"
+actix-ws = "0.4.1"
+futures-util = "0.3.34"
+actix-web-flash-messages = { version = "0.5.2", features = ["cookies"] }
+actix-session = { version = "0.12.0", features = ["cookie-session"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-reqwest = { version = "0.12", features = ["json"] }
-env_logger = "0.11.5"
-anyhow = "1.0"
-dotenv = "0.15.0"
-thiserror = "2.0.17"
-pin-project = "1.1.5"
-futures = "0.3.30"
-globset = "0.4.14"
-tokio = { version = "1", features = ["net", "time", "rt", "macros", "process"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+env_logger = "0.11.12"
+anyhow = "1.0.105"
+dotenvy = "0.15.7"
+thiserror = "2.0.21"
+pin-project = "1.2.0"
+futures = "0.3.34"
+globset = "0.4.22"
+tokio = { version = "1.54.1", features = ["net", "time", "rt", "macros", "process"] }
